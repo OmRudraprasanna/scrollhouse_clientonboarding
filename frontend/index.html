@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brand Onboarding</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0f0f13;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 2.5rem; }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7c6af7;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 500;
+      color: #f0effe;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .hero p { font-size: 17px; color: #8a8a9a; }
+
+    /* Open button */
+    .open-btn {
+      padding: 14px 36px;
+      font-size: 16px;
+      font-weight: 500;
+      background: #6152f3;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .open-btn:hover { background: #7a6cf5; }
+
+    /* Overlay */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .overlay.active { display: flex; }
+
+    /* Modal */
+    .modal {
+      background: #16161d;
+      border: 0.5px solid #2e2e3e;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 460px;
+      padding: 2rem 2rem 1.75rem;
+    }
+
+    /* Modal Header */
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+    .modal-badge {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7c6af7;
+      margin-bottom: 6px;
+    }
+    .modal-header h2 {
+      font-size: 22px;
+      font-weight: 500;
+      color: #f0effe;
+    }
+    .close-btn {
+      background: #22222e;
+      border: 0.5px solid #2e2e3e;
+      color: #8a8a9a;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .close-btn:hover { color: #f0effe; }
+
+    /* Form Fields */
+    .field-group { margin-bottom: 1.25rem; }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8a8a9a;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 15px;
+      color: #e8e8f0;
+      background: #1e1e28;
+      border: 0.5px solid #2e2e3e;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field-group input::placeholder { color: #48485a; }
+    .field-group input:focus,
+    .field-group select:focus { border-color: #6152f3; }
+    .field-group select option { background: #1e1e28; color: #e8e8f0; }
+
+    /* Two column grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+      background: #6152f3;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: #7a6cf5; }
+
+    /* Success State */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .success-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #1a2e1a;
+      border: 0.5px solid #2a4e2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 22px;
+      color: #4ade80;
+    }
+    .success-state h3 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #f0effe;
+      margin-bottom: 0.5rem;
+    }
+    .success-state p { font-size: 14px; color: #8a8a9a; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <p class="hero-eyebrow">Brand Portal</p>
+    <h1>Welcome aboard</h1>
+    <p>Start your brand onboarding process</p>
+  </div>
+  <button class="open-btn" onclick="document.getElementById('overlay').classList.add('active')">Open Form</button>
+
+  <!-- Overlay + Modal -->
+  <div class="overlay" id="overlay" onclick="outsideClick(event)">
+    <div class="modal" id="modal">
+
+      <!-- Form View -->
+      <div id="formView">
+        <div class="modal-header">
+          <div>
+            <p class="modal-badge">New Brand</p>
+            <h2>Brand Details</h2>
+          </div>
+          <button class="close-btn" onclick="closeModal()">&#215;</button>
+        </div>
+
+        <div class="field-group">
+          <label>Brand Name</label>
+          <input type="text" placeholder="e.g. Acme Corporation" />
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label>Account Manager</label>
+            <input type="text" placeholder="Full name" />
+          </div>
+          <div class="field-group">
+            <label>Brand Category</label>
+            <input type="text" placeholder="e.g. Fashion" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label>Start Date</label>
+            <input type="date" />
+          </div>
+          <div class="field-group">
+            <label>Monthly Deliverables</label>
+            <input type="number" placeholder="0" min="0" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Billing Email</label>
+          <input type="email" placeholder="billing@company.com" />
+        </div>
+
+        <div class="field-group">
+          <label>Invoice Cycle</label>
+          <select>
+            <option value="">Select cycle</option>
+            <option>Monthly</option>
+            <option>Quarterly</option>
+            <option>Yearly</option>
+          </select>
+        </div>
+
+        <button class="submit-btn" onclick="handleSubmit()">Submit Details</button>
+      </div>
+
+      <!-- Success View -->
+      <div class="success-state" id="successView">
+        <div class="success-icon">&#10003;</div>
+        <h3>Brand submitted</h3>
+        <p>Your brand details have been received.<br>Your account manager will follow up shortly.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('active');
+    setTimeout(() => {
+      document.getElementById('formView').style.display = 'block';
+      document.getElementById('successView').style.display = 'none';
+    }, 300);
+  }
+
+  function outsideClick(e) {
+    if (e.target === document.getElementById('overlay')) closeModal();
+  }
+
+async function handleSubmit() {
+  const data = {
+    brand_name: document.querySelector("input[placeholder='e.g. Acme Corporation']").value,
+    account_manager: document.querySelector("input[placeholder='Full name']").value,
+    category: document.querySelector("input[placeholder='e.g. Fashion']").value,
+    start_date: document.querySelector("input[type='date']").value,
+    deliverables: parseInt(document.querySelector("input[type='number']").value),
+    billing_email: document.querySelector("input[type='email']").value,
+    invoice_cycle: document.querySelector("select").value
+  };
+
+  const btn = document.querySelector(".submit-btn");
+  btn.innerText = "Submitting...";
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("http://127.0.0.1:8000/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    console.log(result); // DEBUG
+
+    if (result.status === "accepted") {
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+
+    } else {
+      alert(result.reason || "Something went wrong");
+    }
+
+  } catch (err) {
+    console.error(err);
+    alert("Server error");
+  }
+
+  btn.innerText = "Submit Details";
+  btn.disabled = false;
+}
+</script>
+
+</body>
+</html>
